@@ -26,6 +26,7 @@ export interface Hysteria2ServerConfig {
     cert: string;
     key: string;
     sniGuard?: string;
+    clientCA?: string;
   };
   acme?: {
     domains: string[];
@@ -49,10 +50,18 @@ export interface Hysteria2ServerConfig {
     altHTTPPort: number;
     altTLSALPNPort: number;
   };
+  ech?: {
+    keyPath: string;
+  };
   obfs?: {
     type: string;
-    salamander: {
+    salamander?: {
       password: string;
+    };
+    gecko?: {
+      password: string;
+      minPacketSize: number;
+      maxPacketSize: number;
     };
   };
   quic?: {
@@ -63,12 +72,18 @@ export interface Hysteria2ServerConfig {
     maxIdleTimeout?: string;
     maxIncomingStreams?: number;
     disablePathMTUDiscovery?: boolean;
+    disableStatelessReset?: boolean;
   };
   bandwidth?: {
     up: string;
     down: string;
+    disableLossCompensation: boolean;
   };
   ignoreClientBandwidth?: boolean;
+  congestion?: {
+    type: string;
+    bbrProfile: string;
+  };
   speedTest?: boolean;
   disableUDP?: boolean;
   udpIdleTimeout?: string;
@@ -122,6 +137,7 @@ export interface Hysteria2ServerConfig {
       url: string;
       rewriteHost: boolean;
       insecure: boolean;
+      xForwarded: boolean;
     };
     string?: {
       content: string;
@@ -132,6 +148,26 @@ export interface Hysteria2ServerConfig {
     listenHTTPS?: string;
     forceHTTPS?: boolean;
   };
+  realm?: {
+    stunServers?: string[];
+    stunTimeout?: string;
+    punchTimeout?: string;
+    heartbeatInterval?: string;
+    insecure?: boolean;
+    ipMode?: string;
+    portMapping?: {
+      enabled?: boolean;
+      timeout?: string;
+      lifetime?: string;
+    };
+  };
+  mimic?: {
+    enabled?: boolean;
+    interface?: string;
+    xdpMode?: string;
+    path?: string;
+    extraArgs?: string[];
+  };
 }
 
 export const defaultHysteria2ServerConfig: Hysteria2ServerConfig = {
@@ -140,6 +176,7 @@ export const defaultHysteria2ServerConfig: Hysteria2ServerConfig = {
     cert: "",
     key: "",
     sniGuard: "",
+    clientCA: "",
   },
   acme: {
     domains: [],
@@ -163,10 +200,18 @@ export const defaultHysteria2ServerConfig: Hysteria2ServerConfig = {
     altHTTPPort: 80,
     altTLSALPNPort: 443,
   },
+  ech: {
+    keyPath: "ech.pem",
+  },
   obfs: {
     type: "salamander",
     salamander: {
       password: "cry_me_a_r1ver",
+    },
+    gecko: {
+      password: "cry_me_a_r1ver",
+      minPacketSize: 512,
+      maxPacketSize: 1200,
     },
   },
   quic: {
@@ -177,12 +222,18 @@ export const defaultHysteria2ServerConfig: Hysteria2ServerConfig = {
     maxIdleTimeout: "30s",
     maxIncomingStreams: 1024,
     disablePathMTUDiscovery: false,
+    disableStatelessReset: false,
   },
   bandwidth: {
     up: "1 gbps",
     down: "1 gbps",
+    disableLossCompensation: false,
   },
   ignoreClientBandwidth: false,
+  congestion: {
+    type: "bbr",
+    bbrProfile: "standard",
+  },
   speedTest: false,
   disableUDP: false,
   udpIdleTimeout: "60s",
@@ -236,6 +287,7 @@ export const defaultHysteria2ServerConfig: Hysteria2ServerConfig = {
       url: "",
       rewriteHost: true,
       insecure: false,
+      xForwarded: false,
     },
     string: {
       content: "hello stupid world",
@@ -245,6 +297,26 @@ export const defaultHysteria2ServerConfig: Hysteria2ServerConfig = {
     listenHTTP: ":80",
     listenHTTPS: ":443",
     forceHTTPS: true,
+  },
+  realm: {
+    stunServers: [],
+    stunTimeout: "",
+    punchTimeout: "",
+    heartbeatInterval: "",
+    insecure: false,
+    ipMode: "",
+    portMapping: {
+      enabled: false,
+      timeout: "",
+      lifetime: "",
+    },
+  },
+  mimic: {
+    enabled: false,
+    interface: "",
+    xdpMode: "",
+    path: "",
+    extraArgs: [],
   },
 };
 

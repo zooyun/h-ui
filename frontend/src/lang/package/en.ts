@@ -30,7 +30,7 @@ export default {
   },
   common: {
     id: "ID",
-    createTime: "CreateTime",
+    createTime: "Create Time",
     operate: "Operate",
     edit: "Edit",
     delete: "Delete",
@@ -75,13 +75,14 @@ export default {
       "I want to be a shooting star, cutting through the darkness, just to illuminate your dreams, good night🌛！",
   },
   account: {
+    remark: "Remark",
     username: "Username",
     pass: "Pass",
     conPass: "ConPass",
     quota: "Quota",
     download: "Download",
     upload: "Upload",
-    expireTime: "ExpireTime",
+    expireTime: "Expire Time",
     kickUtilTimeLast: "Offline Remaining Time",
     kickUtilTime: "Offline Time",
     deviceNo: "Limit Devices",
@@ -156,6 +157,7 @@ export default {
     extension: "Extension",
     listen: "Listen",
     tls: "TLS",
+    ech: "ECH",
     obfs: "Obfuscation",
     quic: "QUIC parameters",
     bandwidth: "Bandwidth",
@@ -167,28 +169,34 @@ export default {
     outbounds: "Outbounds",
     http: "Traffic Stats API (HTTP)",
     masquerade: "Masquerade",
+    realm: "Realm",
+    mimic: "Mimic",
     config: {
       enable: "Enable/Disable",
       remark: "Remark",
       portHopping:
         "Port Hopping, Multiple individual ports: 1234,5678,9012; A range of ports: 20000-50000; A combination of both: 1234,5000-6000,7044,8000-9000",
+      hopInterval:
+        "Port hopping interval in seconds, a fixed value such as 30 or a range such as 10-30. Leave empty to omit it from subscriptions.",
+      sni: "Subscription SNI. Used as sni/peer in subscriptions when no ACME domain is set. Leave empty to omit it.",
       clashExtension: "Clash subscription extension",
       listen:
-        "When the IP address is omitted, the server will listen on all interfaces, both IPv4 and IPv6. To listen on IPv4 only, you can use 0.0.0.0:443. To listen on IPv6 only, you can use [::]:443.",
+        "When the IP address is omitted, the server will listen on all interfaces, both IPv4 and IPv6. To listen on IPv4 only, you can use 0.0.0.0:443. To listen on IPv6 only, you can use [::]:443. Hysteria >= 2.8.0, supports port hopping.",
       tlsType: "TLS type",
       tls: {
         cert: "The path to the Cert file.",
         key: "The path to the Key file.",
         sniGuard:
           'Verify the SNI provided by the client. Accept the connection only when it matches what\'s in the certificate. Terminate the TLS handshake otherwise. Set to strict to enforce this behavior. Set to disable to disable this entirely. The default is dns-san, which enables this feature only when the certificate contains the "Subject Alternative Name" extension with a domain name in it.',
+        clientCA: "Path to the client CA certificate. When set, mTLS is enabled and clients must present a certificate signed by this CA.",
       },
       acme: {
         domains: "Domains",
         email: "Email",
-        ca: "The CA to use. Can be letsencrypt or zerossl.",
+        ca: "CA to use. Can be letsencrypt or zerossl.",
         listenHost:
-          "The host address (not including the port) to listen on for the ACME challenge. If omitted, the server will listen on all interfaces.",
-        dir: "The directory to store the ACME account key and certificates.",
+          "Listening address for ACME verification (no port). Defaults to listening on all available interfaces.",
+        dir: "Directory to store ACME credentials.",
         type: "ACME challenge type. Can be http, tls, or dns.",
         http: {
           altPort:
@@ -209,10 +217,21 @@ export default {
         altTLSALPNPort:
           "Alternate TLS-ALPN challenge port. (Note: If you want to use anything other than 443, you must set up port forward/SNI proxy from 443 to that port, otherwise ACME will not be able to issue the certificate.)",
       },
+      ech: {
+        keyPath:
+          "Path to an ECH key file generated with `sing-box generate ech-keypair <public_name>`. On startup, the server logs the config list that clients need to set in their tls.ech. See ECH for details.",
+      },
       obfs: {
         type: "Type",
         salamander: {
           password: "Replace with a strong password of your choice.",
+        },
+        gecko: {
+          password: "Replace with a strong password of your choice.",
+          minPacketSize:
+            "Minimum size of each fragmented handshake datagram, in bytes. Default 512.",
+          maxPacketSize:
+            "Maximum size of each fragmented handshake datagram, in bytes. Default 1200. Must be >= minPacketSize and <= 2048.",
         },
       },
       quic: {
@@ -227,13 +246,22 @@ export default {
         maxIncomingStreams:
           "The maximum number of concurrent incoming streams.",
         disablePathMTUDiscovery: "Disable QUIC path MTU discovery.",
+        disableStatelessReset:
+          "Disable QUIC stateless resets. Stateless resets let a client holding a connection the server no longer knows about (after a restart, for example) reconnect immediately, instead of waiting out its idle timeout. Disabling them makes the server stay silent in that situation. (Requires Hysteria >= v2.12.2)",
       },
       bandwidth: {
         up: "Up",
         down: "Down",
+        disableLossCompensation:
+          'Brutal congestion control has a "loss compensation" mechanism: when there is packet loss, it attempts to send slightly faster than the set bandwidth to compensate and still reach the target speed. This may or may not help depending on the network conditions, and can sometimes make things worse. Set this to true to disable the compensation and always send at exactly the set speed. Note that this option is local to the endpoint (it only affects the upload direction of this machine).',
       },
       ignoreClientBandwidth:
-        "When enabled, makes the server to disregard any bandwidth hints set by clients",
+        "ignoreClientBandwidth is a special option that, when enabled, makes the server disregard any bandwidth hints set by clients and use the configured non-Brutal controller instead. This effectively overrides any bandwidth values set by clients in both directions.",
+      congestion: {
+        type: "Type",
+        bbrProfile:
+          "This field only applies when type is bbr. The default is standard.",
+      },
       speedTest:
         "speedTest enables the built-in speed test server. When enabled, clients can test their download and upload speeds with the server. For more information, see the Speed Test documentation.",
       disableUDP:
@@ -266,7 +294,7 @@ export default {
       sniff: {
         enable: "Whether to enable protocol sniffing.",
         timeout:
-          "Sniffing timeout. If the protocol/domain cannot be determined within this time, the original address will be used to initiate the connection.",
+          "Sniffing timeout for TCP. If the protocol/domain cannot be determined within this time, the original address will be used to initiate the connection. UDP is not affected: a UDP session is decided within its first 8 packets. (TCP only in Hysteria >= v2.13.0)",
         rewriteDomain:
           "Whether to rewrite requests that are already in domain name form. If enabled, requests with the target address already in domain name form will still be sniffed.",
         tcpPorts:
@@ -283,7 +311,7 @@ export default {
         geosite:
           "Optional. Uncomment to enable. The path to the GeoSite database file. If this field is omitted, Hysteria will automatically download the latest database to your working directory.",
         geoUpdateInterval:
-          "Optional. The interval at which to refresh the GeoIP/GeoSite databases. 168 hours (1 week) by default. Only applies if the GeoIP/GeoSite databases are automatically downloaded. (Check the note below for more information.)",
+          "Optional. The interval at which to refresh the GeoIP/GeoSite databases. 168 hours (1 week) by default. Only applies if the GeoIP/GeoSite databases are automatically downloaded.",
       },
       outbounds: {
         name: "The name of the outbound. This is used in ACL rules.",
@@ -317,10 +345,12 @@ export default {
           dir: "The directory to serve files from.",
         },
         proxy: {
-          url: "The URL of the website to proxy.",
+          url: "The URL of the website to proxy. Can also be a Unix socket, written as unix:///path/to.sock or as an absolute path like /path/to.sock. (Unix socket requires Hysteria >= v2.12.2)",
           rewriteHost:
             "Whether to rewrite the Host header to match the proxied website. This is required if the target web server uses Host to determine which site to serve.",
           insecure: "Disable TLS verification for the proxied website.",
+          xForwarded:
+            "Optional. Whether to set X-Forwarded-For, X-Forwarded-Host, and X-Forwarded-Proto headers when proxying requests. Disabled by default.",
         },
         string: {
           content: "The string to return.",
@@ -331,6 +361,26 @@ export default {
         listenHTTPS: "HTTPS (TCP) listen address.",
         forceHTTPS:
           "Whether to force HTTPS. If enabled, all HTTP requests will be redirected to HTTPS.",
+      },
+      realm: {
+        stunServers: "List of STUN server addresses.",
+        stunTimeout: "STUN query timeout, e.g. 5s.",
+        punchTimeout: "NAT hole-punching timeout, e.g. 10s.",
+        heartbeatInterval: "Heartbeat interval, e.g. 30s.",
+        insecure: "Disable TLS certificate verification.",
+        ipMode: "IP mode, e.g. auto, ipv4 or ipv6.",
+        portMapping: {
+          enabled: "Enable port mapping (UPnP/NAT-PMP).",
+          timeout: "Port mapping timeout, e.g. 5s.",
+          lifetime: "Port mapping lifetime, e.g. 1h.",
+        },
+      },
+      mimic: {
+        enabled: "Enable Mimic (disguise UDP traffic as TCP).",
+        interface: "Network interface to bind to.",
+        xdpMode: "XDP mode, e.g. native or generic.",
+        path: "Path to the Mimic executable.",
+        extraArgs: "List of extra arguments passed to Mimic.",
       },
     },
   },

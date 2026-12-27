@@ -1,0 +1,389 @@
+export default {
+  // 路由国际化
+  route: {
+    account: "Аккаунт",
+    accountList: "Управление аккаунтами",
+    hysteria: "Hysteria",
+    hysteriaList: "Управление Hysteria",
+    config: "Система",
+    configList: "Системные настройки",
+    monitor: "Мониторинг",
+    monitorSystem: "Мониторинг системы",
+    log: "Логи",
+    logSystem: "Системные логи",
+    logHysteria: "Логи Hysteria",
+    info: "Информация",
+    infoAccount: "Информация об аккаунте",
+    telegram: "Telegram",
+    telegramList: "Управление Telegram",
+  },
+  // 登录页面国际化
+  login: {
+    title: "H UI",
+    username: "Имя пользователя",
+    password: "Пароль",
+    login: "Войти",
+  },
+  // 导航栏国际化
+  navbar: {
+    logout: "Выйти",
+  },
+  common: {
+    id: "ID",
+    createTime: "Время создания",
+    operate: "Действия",
+    edit: "Редактировать",
+    delete: "Удалить",
+    deleted: "Статус",
+    all: "Все",
+    enable: "Включить",
+    disable: "Отключить",
+    search: "Поиск",
+    reset: "Сброс",
+    add: "Добавить",
+    confirm: "Подтвердить",
+    cancel: "Отмена",
+    copySuccess: "Скопировано",
+    subscribe: "Подписка",
+    subscribeQrCode: "QR-код подписки",
+    nodeUrl: "URL узла",
+    nodeQrCode: "QR-код узла",
+    resetTraffic: "Сбросить трафик",
+    import: "Импорт",
+    export: "Экспорт",
+    save: "Сохранить",
+    update: "Обновить",
+    downloadSuccess: "Загрузка выполнена",
+    wait: "Версия изменяется, пожалуйста, подождите",
+    enableSuccess: "Hysteria2 успешно запущена",
+    disableSuccess: "Hysteria2 успешно остановлена",
+    success: "Успешно",
+    refresh: "Обновить",
+    yes: "Да",
+    no: "Нет",
+    securityRisk: "Риски безопасности",
+    defaultPassTip: `Пожалуйста, как можно скорее смените пароль входа по умолчанию. Рекомендуется установить сложный пароль для защиты вашей учетной записи. <a href="/#/account/list?focus=change-pass" style="color: #00BFFF">Нажмите здесь</a>, чтобы изменить`,
+    noHttpsTip: `Ваш сайт не использует HTTPS, из-за чего передача данных небезопасна. Пожалуйста, как можно скорее включите HTTPS для защиты пользовательских данных. <a href="/#/config/list?focus=huiHttps" style="color: #00BFFF">Нажмите здесь</a>, чтобы включить`,
+  },
+  info: {
+    expireTime: "y-M-d H:m:s",
+    greeting1:
+      "Прохладный и свежий воздух наполняет вас энергией на весь день 🌅！",
+    greeting2: "Доброе утро，",
+    greeting3: "Добрый день，",
+    greeting4: "Добрый вечер，",
+    greeting5:
+      "Хочу стать падающей звездой, прорезающей тьму, лишь бы осветить ваши сны. Спокойной ночи 🌛！",
+  },
+  account: {
+    remark: "Примечание",
+    username: "Имя пользователя",
+    pass: "Пароль",
+    conPass: "Подтверждение пароля",
+    quota: "Квота",
+    download: "Скачано",
+    upload: "Загружено",
+    expireTime: "Срок действия",
+    kickUtilTimeLast: "Оставшееся время офлайна",
+    kickUtilTime: "Время офлайна",
+    deviceNo: "Лимит устройств",
+    onlineStatus: "Статус онлайн",
+    online: "Онлайн",
+    offline: "Офлайн",
+    device: "Устройства онлайн",
+    role: "Роль",
+    unit: "Единица",
+    loginAt: "Время последнего входа",
+    conAt: "Время последнего подключения",
+    createTime: "Время создания",
+    releaseSuccess: "Разблокировка выполнена",
+    kick: "Отключить",
+    kickTip: "Принудительно отключить пользователя",
+    releaseKick: "Снять блокировку",
+    releaseKickTip: "Убрать статус офлайн",
+  },
+  config: {
+    huiWebPort: "Веб-порт H UI",
+    huiWebContext: "Веб-контекст H UI",
+    hysteria2TrafficTime: "Время учета трафика Hysteria2",
+    huiCrtPath: "Путь к CRT-файлу H UI",
+    huiKeyPath: "Путь к KEY-файлу H UI",
+    uploadCrtFile: "Загрузить CRT-файл",
+    uploadKeyFile: "Загрузить KEY-файл",
+    restartServer: "Перезапустить панель",
+    restartTip: "Выполняется перезапуск, пожалуйста, обновите страницу",
+    useHysteria2Cert: "Использовать сертификат Hysteria2",
+    huiHttps: "Включить HTTPS для панели",
+    resetTrafficCron: "Задача по расписанию для сброса трафика",
+    resetTrafficCronTip:
+      "Выражение cron для планировщика, справка: https://pkg.go.dev/github.com/robfig/cron/v3",
+    resetTrafficMonth: "Запуск раз в месяц, в полночь первого числа",
+    resetTrafficWeek:
+      "Запуск раз в неделю, в полночь между субботой и воскресеньем",
+  },
+  monitor: {
+    huiVersion: "Версия H UI",
+    cpuPercent: "Использование CPU",
+    memPercent: "Использование памяти",
+    diskPercent: "Использование диска",
+    hysteria2UserTotal: "Количество пользователей онлайн",
+    hysteria2DeviceTotal: "Количество устройств онлайн",
+    hysteria2Version: "Версия Hysteria2",
+    hysteria2Running: "Статус Hysteria2",
+    hysteria2RunningTrue: "Запущена",
+    hysteria2RunningFalse: "Остановлена",
+  },
+  log: {
+    numLine: "Количество строк",
+  },
+  telegram: {
+    placeholder: "Плейсхолдер",
+    enable: "Включить",
+    disable: "Отключить",
+    telegramEnable: "Включить/отключить",
+    telegramToken: "Токен Telegram",
+    telegramChatId: "Chat ID Telegram",
+    telegramJob: "Список задач",
+    telegramLoginJob: "Уведомление о входе",
+    telegramLoginJobEnable: "Включить/отключить",
+    telegramLoginJobText: "Шаблон содержимого",
+  },
+  hysteria: {
+    enable: "Включить",
+    disable: "Отключить",
+    addConfigItem: "Добавить элемент конфигурации",
+    hysteria2Version: "Версия Hysteria2",
+    hysteria2Running: "Статус Hysteria2",
+    hysteria2ChangeVersion: "Изменить",
+    addOutbound: "Добавить outbound",
+    extension: "Расширение",
+    listen: "Прослушивание",
+    tls: "TLS",
+    ech: "ECH",
+    obfs: "Обфускация",
+    quic: "Параметры QUIC",
+    bandwidth: "Пропускная способность",
+    speedTest: "Тест скорости",
+    udp: "UDP",
+    resolver: "Резолвер",
+    sniff: "Определение протокола",
+    acl: "ACL",
+    outbounds: "Outbounds",
+    http: "API статистики трафика (HTTP)",
+    masquerade: "Маскировка",
+    realm: "Realm",
+    mimic: "Mimic",
+    config: {
+      enable: "Включить/отключить",
+      remark: "Примечание",
+      portHopping:
+        "Переключение портов. Несколько отдельных портов: 1234,5678,9012; диапазон портов: 20000-50000; комбинация: 1234,5000-6000,7044,8000-9000",
+      hopInterval:
+        "Port hopping interval in seconds, a fixed value such as 30 or a range such as 10-30. Leave empty to omit it from subscriptions.",
+      sni: "Subscription SNI. Used as sni/peer in subscriptions when no ACME domain is set. Leave empty to omit it.",
+      clashExtension: "Расширение подписки Clash",
+      listen:
+        "Если IP-адрес опущен, сервер будет слушать на всех интерфейсах, как IPv4, так и IPv6. Для прослушивания только IPv4 используйте 0.0.0.0:443. Для только IPv6 — [::]:443. Hysteria >= 2.8.0 поддерживает переключение портов.",
+      tlsType: "Тип TLS",
+      tls: {
+        cert: "Путь к файлу сертификата.",
+        key: "Путь к файлу ключа.",
+        sniGuard:
+          "Проверка SNI, предоставленного клиентом. Соединение принимается, только если SNI совпадает с данными в сертификате. В противном случае TLS-рукопожатие прерывается. Установите strict для принудительного поведения. Установите disable для полного отключения. По умолчанию dns-san — функция включается, только если сертификат содержит расширение «Subject Alternative Name» с доменным именем.",
+        clientCA: "Path to the client CA certificate. When set, mTLS is enabled and clients must present a certificate signed by this CA.",
+      },
+      acme: {
+        domains: "Домены",
+        email: "Email",
+        ca: "Используемый CA. Может быть letsencrypt или zerossl.",
+        listenHost:
+          "Адрес прослушивания для верификации ACME (без порта). По умолчанию слушает на всех доступных интерфейсах.",
+        dir: "Директория для хранения учётных данных ACME.",
+        type: "Тип вызова ACME. Может быть http, tls или dns.",
+        http: {
+          altPort:
+            "Порт прослушивания для HTTP-вызовов. (Примечание: Смена порта на отличный от 80 требует перенаправления портов или HTTP-реверс-прокси, иначе вызов не пройдёт!)",
+        },
+        tls: {
+          altPort:
+            "Порт прослушивания для TLS-ALPN-вызовов. (Примечание: Смена порта на отличный от 443 требует перенаправления портов или TLS-реверс-прокси, иначе вызов не пройдёт!)",
+        },
+        dns: {
+          name: "DNS-провайдер. Подробности см. в Конфигурация ACME DNS.",
+          config: "Конфигурация ACME DNS",
+        },
+        disableHTTP: "Отключить HTTP challenge.",
+        disableTLSALPN: "Отключить TLS-ALPN challenge.",
+        altHTTPPort:
+          "Альтернативный порт HTTP challenge. Примечание: если используется не 80, нужно настроить проброс порта или HTTP reverse proxy с 80 на этот порт, иначе ACME не сможет выпустить сертификат.",
+        altTLSALPNPort:
+          "Альтернативный порт TLS-ALPN challenge. Примечание: если используется не 443, нужно настроить проброс порта или SNI proxy с 443 на этот порт, иначе ACME не сможет выпустить сертификат.",
+      },
+      ech: {
+        keyPath:
+          "Путь к файлу ключа ECH, сгенерированному с помощью `sing-box generate ech-keypair <public_name>`. При запуске сервер выводит в лог config list, который клиентам нужно указать в их tls.ech. Подробности см. в ECH.",
+      },
+      obfs: {
+        type: "Тип",
+        salamander: {
+          password: "Замените на надёжный пароль по вашему выбору.",
+        },
+        gecko: {
+          password: "Замените на надёжный пароль по вашему выбору.",
+          minPacketSize:
+            "Минимальный размер каждой фрагментированной датаграммы рукопожатия в байтах. По умолчанию 512.",
+          maxPacketSize:
+            "Максимальный размер каждой фрагментированной датаграммы рукопожатия в байтах. По умолчанию 1200. Должно быть >= minPacketSize и <= 2048.",
+        },
+      },
+      quic: {
+        initStreamReceiveWindow: "Начальный размер окна приёма потока QUIC.",
+        maxStreamReceiveWindow: "Максимальный размер окна приёма потока QUIC.",
+        initConnReceiveWindow: "Начальный размер окна приёма соединения QUIC.",
+        maxConnReceiveWindow:
+          "Максимальный размер окна приёма соединения QUIC.",
+        maxIdleTimeout:
+          "Максимальный таймаут бездействия. Сколько времени сервер будет считать клиента подключённым при отсутствии активности.",
+        maxIncomingStreams:
+          "Максимальное количество параллельных входящих потоков.",
+        disablePathMTUDiscovery: "Отключить обнаружение MTU пути QUIC.",
+        disableStatelessReset:
+          "Отключить QUIC stateless reset. Stateless reset позволяет клиенту, удерживающему соединение, о котором сервер уже не знает (например, после перезапуска), переподключиться сразу, а не ждать истечения своего таймаута простоя. При отключении сервер в такой ситуации просто молчит. (Требуется Hysteria >= v2.12.2)",
+      },
+      bandwidth: {
+        up: "Вверх",
+        down: "Вниз",
+        disableLossCompensation:
+          "В управлении перегрузкой Brutal есть механизм «компенсации потерь»: при потере пакетов алгоритм пытается отправлять данные немного быстрее заданной полосы пропускания, чтобы компенсировать это и всё же достичь целевой скорости. В зависимости от условий сети это может помочь или не помочь, а иногда даже ухудшить ситуацию. Установите true, чтобы отключить компенсацию и всегда отправлять данные точно на заданной скорости. Обратите внимание, что эта опция локальна для эндпоинта (она влияет только на направление загрузки этой машины).",
+      },
+      ignoreClientBandwidth:
+        "ignoreClientBandwidth — это специальная опция, которая при включении заставляет сервер игнорировать любые подсказки о полосе пропускания от клиентов и использовать настроенный не-Brutal контроллер. Это фактически переопределяет любые значения полосы пропускания, установленные клиентами в обоих направлениях.",
+      congestion: {
+        type: "Тип",
+        bbrProfile:
+          "Это поле применяется только тогда, когда type установлен в bbr. Значение по умолчанию — standard.",
+      },
+      speedTest:
+        "speedTest включает встроенный сервер теста скорости. При включении клиенты могут тестировать скорость скачивания и загрузки с сервером. Подробнее см. документацию по тесту скорости.",
+      disableUDP:
+        "disableUDP отключает перенаправление UDP, разрешая только TCP-соединения.",
+      udpIdleTimeout:
+        "udpIdleTimeout указывает, сколько времени сервер будет держать открытым локальный UDP-порт для каждой UDP-сессии при отсутствии активности. Это концептуально похоже на таймаут UDP-сессии NAT.",
+      resolver: {
+        type: "Тип",
+        tcp: {
+          addr: "Адрес TCP-резолвера.",
+          timeout: "Таймаут DNS-запросов.",
+        },
+        udp: {
+          addr: "Адрес UDP-резолвера.",
+          timeout: "Таймаут DNS-запросов.",
+        },
+        tls: {
+          addr: "Адрес TLS-резолвера.",
+          timeout: "Таймаут DNS-запросов.",
+          sni: "SNI для TLS-резолвера.",
+          insecure: "Отключить проверку TLS для TLS-резолвера.",
+        },
+        https: {
+          addr: "Адрес HTTPS-резолвера.",
+          timeout: "Таймаут DNS-запросов.",
+          sni: "SNI для TLS-резолвера.",
+          insecure: "Отключить проверку TLS для TLS-резолвера.",
+        },
+      },
+      sniff: {
+        enable: "Включить ли анализ протоколов.",
+        timeout:
+          "Таймаут анализа TCP. Если протокол/домен не может быть определён за это время, для установки соединения будет использован исходный адрес. На UDP не влияет: решение по UDP-сессии принимается в пределах её первых 8 пакетов. (Только TCP в Hysteria >= v2.13.0)",
+        rewriteDomain:
+          "Перезаписывать ли запросы, которые уже содержат доменное имя. Если включено, запросы с целевым адресом в виде доменного имени всё равно будут анализироваться.",
+        tcpPorts:
+          "Список TCP-портов. Только TCP-запросы на эти порты будут анализироваться.",
+        udpPorts:
+          "Список UDP-портов. Только UDP-запросы на эти порты будут анализироваться.",
+      },
+      aclType: "Тип ACL",
+      acl: {
+        file: "Путь к файлу ACL.",
+        inline: "Список встроенных правил ACL.",
+        geoip:
+          "Необязательно. Раскомментируйте для включения. Путь к файлу базы данных GeoIP. Если это поле опущено, Hysteria автоматически скачает последнюю базу данных в вашу рабочую директорию.",
+        geosite:
+          "Необязательно. Раскомментируйте для включения. Путь к файлу базы данных GeoSite. Если это поле опущено, Hysteria автоматически скачает последнюю базу данных в вашу рабочую директорию.",
+        geoUpdateInterval:
+          "Необязательно. Интервал обновления баз данных GeoIP/GeoSite. По умолчанию 168 часов (1 неделя). Применяется только если базы данных GeoIP/GeoSite загружаются автоматически.",
+      },
+      outbounds: {
+        name: "Имя исходящего канала. Используется в правилах ACL.",
+        type: "Тип",
+        socks5: {
+          addr: "Адрес SOCKS5-прокси.",
+          username:
+            "Необязательно. Имя пользователя для SOCKS5-прокси, если требуется аутентификация.",
+          password:
+            "Необязательно. Пароль для SOCKS5-прокси, если требуется аутентификация.",
+        },
+        http: {
+          url: "URL HTTP/HTTPS-прокси. (Может быть http:// или https://)",
+          insecure:
+            "Необязательно. Отключить проверку TLS. Применяется только к HTTPS-прокси.",
+        },
+        direct: {
+          mode: "Тип",
+          bindIPv4: "Локальный IPv4-адрес для привязки.",
+          bindIPv6: "Локальный IPv6-адрес для привязки.",
+          bindDevice: "Локальный сетевой интерфейс для привязки.",
+          fastOpen: "Включить TCP Fast Open.",
+        },
+      },
+      trafficStats: {
+        listen: "Адрес прослушивания.",
+      },
+      masquerade: {
+        type: "Тип",
+        file: {
+          dir: "Директория для отдачи файлов.",
+        },
+        proxy: {
+          url: "URL проксируемого сайта. Также может быть Unix-сокетом, записанным как unix:///path/to.sock или как абсолютный путь вида /path/to.sock. (Unix-сокет требует Hysteria >= v2.12.2)",
+          rewriteHost:
+            "Перезаписывать ли заголовок Host для соответствия проксируемому сайту. Это необходимо, если целевой веб-сервер использует Host для определения обслуживаемого сайта.",
+          insecure: "Отключить проверку TLS для проксируемого сайта.",
+          xForwarded:
+            "Необязательно. Устанавливать ли заголовки X-Forwarded-For, X-Forwarded-Host и X-Forwarded-Proto при проксировании запросов. По умолчанию отключено.",
+        },
+        string: {
+          content: "Возвращаемая строка.",
+          headers: "Необязательно. Возвращаемые заголовки.",
+          statusCode:
+            "Необязательно. Возвращаемый код статуса. По умолчанию 200.",
+        },
+        listenHTTP: "Адрес прослушивания HTTP (TCP).",
+        listenHTTPS: "Адрес прослушивания HTTPS (TCP).",
+        forceHTTPS:
+          "Принудительно использовать HTTPS. Если включено, все HTTP-запросы будут перенаправлены на HTTPS.",
+      },
+      realm: {
+        stunServers: "List of STUN server addresses.",
+        stunTimeout: "STUN query timeout, e.g. 5s.",
+        punchTimeout: "NAT hole-punching timeout, e.g. 10s.",
+        heartbeatInterval: "Heartbeat interval, e.g. 30s.",
+        insecure: "Disable TLS certificate verification.",
+        ipMode: "IP mode, e.g. auto, ipv4 or ipv6.",
+        portMapping: {
+          enabled: "Enable port mapping (UPnP/NAT-PMP).",
+          timeout: "Port mapping timeout, e.g. 5s.",
+          lifetime: "Port mapping lifetime, e.g. 1h.",
+        },
+      },
+      mimic: {
+        enabled: "Enable Mimic (disguise UDP traffic as TCP).",
+        interface: "Network interface to bind to.",
+        xdpMode: "XDP mode, e.g. native or generic.",
+        path: "Path to the Mimic executable.",
+        extraArgs: "List of extra arguments passed to Mimic.",
+      },
+    },
+  },
+};

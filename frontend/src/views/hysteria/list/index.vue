@@ -152,6 +152,22 @@
               </el-form-item>
             </el-tooltip>
             <el-tooltip
+              :content="$t('hysteria.config.hopInterval')"
+              placement="bottom"
+            >
+              <el-form-item label="hopInterval" prop="hopInterval">
+                <el-input v-model="configForm.hopInterval" clearable />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.sni')"
+              placement="bottom"
+            >
+              <el-form-item label="sni" prop="sni">
+                <el-input v-model="configForm.sni" clearable />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
               :content="$t('hysteria.config.clashExtension')"
               placement="bottom"
             >
@@ -273,6 +289,15 @@
                     :value="item"
                   />
                 </el-select>
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              v-if="tlsType === 'tls'"
+              :content="$t('hysteria.config.tls.clientCA')"
+              placement="bottom"
+            >
+              <el-form-item label="clientCA" prop="tls.clientCA">
+                <el-input v-model="dataForm.tls.clientCA" clearable />
               </el-form-item>
             </el-tooltip>
             <el-tooltip
@@ -445,6 +470,16 @@
               </el-form-item>
             </el-tooltip>
           </el-tab-pane>
+          <el-tab-pane :label="$t('hysteria.ech')" name="ech" v-if="ech">
+            <el-tooltip
+              :content="$t('hysteria.config.ech.keyPath')"
+              placement="bottom"
+            >
+              <el-form-item label="ech.keyPath" prop="ech.keyPath">
+                <el-input v-model="dataForm.ech.keyPath" clearable />
+              </el-form-item>
+            </el-tooltip>
+          </el-tab-pane>
           <el-tab-pane :label="$t('hysteria.obfs')" name="obfs" v-if="obfs">
             <el-tooltip
               :content="$t('hysteria.config.obfs.type')"
@@ -476,6 +511,48 @@
               >
                 <el-input
                   v-model="dataForm.obfs.salamander.password"
+                  clearable
+                />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              v-if="dataForm.obfs.type === 'gecko'"
+              :content="$t('hysteria.config.obfs.gecko.password')"
+              placement="bottom"
+            >
+              <el-form-item
+                label="obfs.gecko.password"
+                prop="obfs.gecko.password"
+              >
+                <el-input v-model="dataForm.obfs.gecko.password" clearable />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              v-if="dataForm.obfs.type === 'gecko'"
+              :content="$t('hysteria.config.obfs.gecko.minPacketSize')"
+              placement="bottom"
+            >
+              <el-form-item
+                label="obfs.gecko.minPacketSize"
+                prop="obfs.gecko.minPacketSize"
+              >
+                <el-input
+                  v-model.number="dataForm.obfs.gecko.minPacketSize"
+                  clearable
+                />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              v-if="dataForm.obfs.type === 'gecko'"
+              :content="$t('hysteria.config.obfs.gecko.maxPacketSize')"
+              placement="bottom"
+            >
+              <el-form-item
+                label="obfs.gecko.maxPacketSize"
+                prop="obfs.gecko.maxPacketSize"
+              >
+                <el-input
+                  v-model.number="dataForm.obfs.gecko.maxPacketSize"
                   clearable
                 />
               </el-form-item>
@@ -574,6 +651,17 @@
                 <el-switch v-model="dataForm.quic.disablePathMTUDiscovery" />
               </el-form-item>
             </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.quic.disableStatelessReset')"
+              placement="bottom"
+            >
+              <el-form-item
+                label="quic.disableStatelessReset"
+                prop="quic.disableStatelessReset"
+              >
+                <el-switch v-model="dataForm.quic.disableStatelessReset" />
+              </el-form-item>
+            </el-tooltip>
           </el-tab-pane>
           <el-tab-pane
             :label="$t('hysteria.bandwidth')"
@@ -599,6 +687,19 @@
               </el-form-item>
             </el-tooltip>
             <el-tooltip
+              :content="$t('hysteria.config.bandwidth.disableLossCompensation')"
+              placement="bottom"
+            >
+              <el-form-item
+                label="bandwidth.disableLossCompensation"
+                prop="bandwidth.disableLossCompensation"
+              >
+                <el-switch
+                  v-model="dataForm.bandwidth.disableLossCompensation"
+                />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
               :content="$t('hysteria.config.ignoreClientBandwidth')"
               placement="bottom"
             >
@@ -607,6 +708,46 @@
                 prop="ignoreClientBandwidth"
               >
                 <el-switch v-model="dataForm.ignoreClientBandwidth" />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.congestion.type')"
+              placement="bottom"
+            >
+              <el-form-item label="congestion.type" prop="congestion.type">
+                <el-select
+                  v-model="dataForm.congestion.type"
+                  style="width: 100%"
+                >
+                  <el-option
+                    v-for="item in congestionTypes"
+                    :key="item"
+                    :label="item"
+                    :value="item"
+                  />
+                </el-select>
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              v-if="dataForm.congestion.type === 'bbr'"
+              :content="$t('hysteria.config.congestion.bbrProfile')"
+              placement="bottom"
+            >
+              <el-form-item
+                label="congestion.bbrProfile"
+                prop="congestion.bbrProfile"
+              >
+                <el-select
+                  v-model="dataForm.congestion.bbrProfile"
+                  style="width: 100%"
+                >
+                  <el-option
+                    v-for="item in bbrProfiles"
+                    :key="item"
+                    :label="item"
+                    :value="item"
+                  />
+                </el-select>
               </el-form-item>
             </el-tooltip>
           </el-tab-pane>
@@ -995,6 +1136,18 @@
               </el-form-item>
             </el-tooltip>
             <el-tooltip
+              v-if="dataForm.masquerade.type === 'proxy'"
+              :content="$t('hysteria.config.masquerade.proxy.xForwarded')"
+              placement="bottom"
+            >
+              <el-form-item
+                label="masquerade.proxy.xForwarded"
+                prop="masquerade.proxy.xForwarded"
+              >
+                <el-switch v-model="dataForm.masquerade.proxy.xForwarded" />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
               v-if="dataForm.masquerade.type === 'string'"
               :content="$t('hysteria.config.masquerade.string.content')"
               placement="bottom"
@@ -1067,6 +1220,146 @@
               </el-form-item>
             </el-tooltip>
           </el-tab-pane>
+          <el-tab-pane :label="$t('hysteria.realm')" name="realm" v-if="realm">
+            <el-tooltip
+              :content="$t('hysteria.config.realm.stunServers')"
+              placement="bottom"
+            >
+              <el-form-item label="realm.stunServers" prop="realm.stunServers">
+                <imputMultiple :tags="dataForm.realm.stunServers" />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.realm.stunTimeout')"
+              placement="bottom"
+            >
+              <el-form-item label="realm.stunTimeout" prop="realm.stunTimeout">
+                <el-input v-model="dataForm.realm.stunTimeout" clearable />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.realm.punchTimeout')"
+              placement="bottom"
+            >
+              <el-form-item
+                label="realm.punchTimeout"
+                prop="realm.punchTimeout"
+              >
+                <el-input v-model="dataForm.realm.punchTimeout" clearable />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.realm.heartbeatInterval')"
+              placement="bottom"
+            >
+              <el-form-item
+                label="realm.heartbeatInterval"
+                prop="realm.heartbeatInterval"
+              >
+                <el-input
+                  v-model="dataForm.realm.heartbeatInterval"
+                  clearable
+                />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.realm.insecure')"
+              placement="bottom"
+            >
+              <el-form-item label="realm.insecure" prop="realm.insecure">
+                <el-switch v-model="dataForm.realm.insecure" />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.realm.ipMode')"
+              placement="bottom"
+            >
+              <el-form-item label="realm.ipMode" prop="realm.ipMode">
+                <el-input v-model="dataForm.realm.ipMode" clearable />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.realm.portMapping.enabled')"
+              placement="bottom"
+            >
+              <el-form-item
+                label="realm.portMapping.enabled"
+                prop="realm.portMapping.enabled"
+              >
+                <el-switch v-model="dataForm.realm.portMapping.enabled" />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.realm.portMapping.timeout')"
+              placement="bottom"
+            >
+              <el-form-item
+                label="realm.portMapping.timeout"
+                prop="realm.portMapping.timeout"
+              >
+                <el-input
+                  v-model="dataForm.realm.portMapping.timeout"
+                  clearable
+                />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.realm.portMapping.lifetime')"
+              placement="bottom"
+            >
+              <el-form-item
+                label="realm.portMapping.lifetime"
+                prop="realm.portMapping.lifetime"
+              >
+                <el-input
+                  v-model="dataForm.realm.portMapping.lifetime"
+                  clearable
+                />
+              </el-form-item>
+            </el-tooltip>
+          </el-tab-pane>
+          <el-tab-pane :label="$t('hysteria.mimic')" name="mimic" v-if="mimic">
+            <el-tooltip
+              :content="$t('hysteria.config.mimic.enabled')"
+              placement="bottom"
+            >
+              <el-form-item label="mimic.enabled" prop="mimic.enabled">
+                <el-switch v-model="dataForm.mimic.enabled" />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.mimic.interface')"
+              placement="bottom"
+            >
+              <el-form-item label="mimic.interface" prop="mimic.interface">
+                <el-input v-model="dataForm.mimic.interface" clearable />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.mimic.xdpMode')"
+              placement="bottom"
+            >
+              <el-form-item label="mimic.xdpMode" prop="mimic.xdpMode">
+                <el-input v-model="dataForm.mimic.xdpMode" clearable />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.mimic.path')"
+              placement="bottom"
+            >
+              <el-form-item label="mimic.path" prop="mimic.path">
+                <el-input v-model="dataForm.mimic.path" clearable />
+              </el-form-item>
+            </el-tooltip>
+            <el-tooltip
+              :content="$t('hysteria.config.mimic.extraArgs')"
+              placement="bottom"
+            >
+              <el-form-item label="mimic.extraArgs" prop="mimic.extraArgs">
+                <imputMultiple :tags="dataForm.mimic.extraArgs" />
+              </el-form-item>
+            </el-tooltip>
+          </el-tab-pane>
         </el-tabs>
       </el-form>
     </el-card>
@@ -1113,6 +1406,8 @@ const { t } = useI18n();
 const hysteria2EnableKey = "HYSTERIA2_ENABLE";
 const hysteria2Remark = "HYSTERIA2_CONFIG_REMARK";
 const hysteria2ConfigPortHopping = "HYSTERIA2_CONFIG_PORT_HOPPING";
+const hysteria2ConfigHopInterval = "HYSTERIA2_CONFIG_HOP_INTERVAL";
+const hysteria2ConfigSNI = "HYSTERIA2_CONFIG_SNI";
 const clashExtension = "CLASH_EXTENSION";
 const dataFormRef = ref(ElForm);
 
@@ -1134,6 +1429,8 @@ const dataFormRules = {
 };
 
 const tlsTypes = ref<string[]>(["tls", "acme"]);
+const congestionTypes = ref<string[]>(["bbr", "reno"]);
+const bbrProfiles = ref<string[]>(["standard", "conservative", "aggressive"]);
 const tlsSniGuards = ref<string[]>(["dns-san", "disable", "strict"]);
 const aclTypes = ref<string[]>(["file", "inline"]);
 const acmeCas = ref<string[]>(["zerossl", "letsencrypt"]);
@@ -1143,10 +1440,12 @@ const dnsNames = ref<string[]>([
   "duckdns",
   "gandi",
   "godaddy",
-  "namedotcom",
+  "namecheap",
+  "njalla",
+  "porkbun",
   "vultr",
 ]);
-const obfsTypes = ref<string[]>(["salamander"]);
+const obfsTypes = ref<string[]>(["salamander", "gecko"]);
 const resolverTypes = ref<string[]>(["tcp", "udp", "tls", "https"]);
 const masqueradeTypes = ref<string[]>(["file", "proxy", "string"]);
 
@@ -1157,12 +1456,15 @@ const state = reactive({
   configForm: {
     remark: "",
     portHopping: "",
+    hopInterval: "",
+    sni: "",
     clashExtension: "",
   },
   dataForm: { ...defaultHysteria2ServerConfig } as Hysteria2ServerConfig,
   activeName: "extension",
   tlsType: "acme",
   aclType: "inline",
+  ech: false,
   obfs: false,
   quic: false,
   bandwidth: false,
@@ -1173,6 +1475,8 @@ const state = reactive({
   acl: false,
   outbounds: false,
   masquerade: false,
+  realm: false,
+  mimic: false,
   fileList: [] as UploadFile[],
   hysteria2Version: "",
   hysteria2Versions: [] as string[],
@@ -1191,6 +1495,7 @@ const {
   dataForm,
   tlsType,
   aclType,
+  ech,
   obfs,
   quic,
   bandwidth,
@@ -1201,6 +1506,8 @@ const {
   acl,
   outbounds,
   masquerade,
+  realm,
+  mimic,
   fileList,
   hysteria2Version,
   hysteria2Versions,
@@ -1211,6 +1518,12 @@ const {
 
 const tabs = computed(() => {
   let tabs: Tab[] = [];
+  if (!state.ech) {
+    tabs.push({
+      name: "ech",
+      desc: t("hysteria.ech"),
+    });
+  }
   if (!state.obfs) {
     tabs.push({
       name: "obfs",
@@ -1271,6 +1584,18 @@ const tabs = computed(() => {
       desc: t("hysteria.masquerade"),
     });
   }
+  if (!state.realm) {
+    tabs.push({
+      name: "realm",
+      desc: t("hysteria.realm"),
+    });
+  }
+  if (!state.mimic) {
+    tabs.push({
+      name: "mimic",
+      desc: t("hysteria.mimic"),
+    });
+  }
   return tabs;
 });
 
@@ -1320,12 +1645,15 @@ const handleReset = () => {
   state.configForm = {
     remark: "",
     portHopping: "",
+    hopInterval: "",
+    sni: "",
     clashExtension: "",
   };
   state.dataForm = deepCopy(defaultHysteria2ServerConfig);
   state.activeName = "extension";
   state.tlsType = "acme";
   state.aclType = "inline";
+  state.ech = false;
   state.obfs = false;
   state.quic = false;
   state.bandwidth = false;
@@ -1336,6 +1664,8 @@ const handleReset = () => {
   state.acl = false;
   state.outbounds = false;
   state.masquerade = false;
+  state.realm = false;
+  state.mimic = false;
   state.fileList = [];
 };
 
@@ -1371,11 +1701,25 @@ const submitForm = () => {
           value: state.configForm.portHopping,
         },
         {
+          key: hysteria2ConfigHopInterval,
+          value: state.configForm.hopInterval,
+        },
+        {
+          key: hysteria2ConfigSNI,
+          value: state.configForm.sni,
+        },
+        {
           key: clashExtension,
           value: state.configForm.clashExtension,
         },
       ];
       updateConfigsApi({ configUpdateDtos: configs });
+
+      if (state.dataForm?.obfs?.type == "salamander") {
+        state.dataForm.obfs.gecko = undefined;
+      } else if (state.dataForm?.obfs?.type == "gecko") {
+        state.dataForm.obfs.salamander = undefined;
+      }
 
       if (state.tlsType == "tls") {
         state.dataForm.acme = undefined;
@@ -1434,6 +1778,9 @@ const submitForm = () => {
         state.dataForm.masquerade.proxy = undefined;
       }
 
+      if (!state.ech) {
+        state.dataForm.ech = undefined;
+      }
       if (!state.obfs) {
         state.dataForm.obfs = undefined;
       }
@@ -1443,6 +1790,7 @@ const submitForm = () => {
       if (!state.bandwidth) {
         state.dataForm.bandwidth = undefined;
         state.dataForm.ignoreClientBandwidth = undefined;
+        state.dataForm.congestion = undefined;
       }
       if (!state.speedTest) {
         state.dataForm.speedTest = undefined;
@@ -1465,6 +1813,61 @@ const submitForm = () => {
       }
       if (!state.masquerade) {
         state.dataForm.masquerade = undefined;
+      }
+      if (state.dataForm.tls && !state.dataForm.tls.clientCA) {
+        state.dataForm.tls.clientCA = undefined;
+      }
+      if (!state.realm) {
+        state.dataForm.realm = undefined;
+      } else if (state.dataForm.realm) {
+        const realm = state.dataForm.realm;
+        if (!realm.stunServers?.length) {
+          realm.stunServers = undefined;
+        }
+        if (!realm.stunTimeout) {
+          realm.stunTimeout = undefined;
+        }
+        if (!realm.punchTimeout) {
+          realm.punchTimeout = undefined;
+        }
+        if (!realm.heartbeatInterval) {
+          realm.heartbeatInterval = undefined;
+        }
+        if (!realm.ipMode) {
+          realm.ipMode = undefined;
+        }
+        if (realm.portMapping) {
+          if (!realm.portMapping.timeout) {
+            realm.portMapping.timeout = undefined;
+          }
+          if (!realm.portMapping.lifetime) {
+            realm.portMapping.lifetime = undefined;
+          }
+          if (
+            !realm.portMapping.enabled &&
+            !realm.portMapping.timeout &&
+            !realm.portMapping.lifetime
+          ) {
+            realm.portMapping = undefined;
+          }
+        }
+      }
+      if (!state.mimic) {
+        state.dataForm.mimic = undefined;
+      } else if (state.dataForm.mimic) {
+        const mimic = state.dataForm.mimic;
+        if (!mimic.interface) {
+          mimic.interface = undefined;
+        }
+        if (!mimic.xdpMode) {
+          mimic.xdpMode = undefined;
+        }
+        if (!mimic.path) {
+          mimic.path = undefined;
+        }
+        if (!mimic.extraArgs?.length) {
+          mimic.extraArgs = undefined;
+        }
       }
 
       if (state.dataForm?.udpIdleTimeout === "") {
@@ -1507,6 +1910,8 @@ const setConfig = () => {
       hysteria2EnableKey,
       hysteria2Remark,
       hysteria2ConfigPortHopping,
+      hysteria2ConfigHopInterval,
+      hysteria2ConfigSNI,
       clashExtension,
     ],
   }).then((response) => {
@@ -1518,6 +1923,10 @@ const setConfig = () => {
         state.configForm.remark = configVo.value;
       } else if (configVo.key === hysteria2ConfigPortHopping) {
         state.configForm.portHopping = configVo.value;
+      } else if (configVo.key === hysteria2ConfigHopInterval) {
+        state.configForm.hopInterval = configVo.value;
+      } else if (configVo.key === hysteria2ConfigSNI) {
+        state.configForm.sni = configVo.value;
       } else if (configVo.key === clashExtension) {
         state.configForm.clashExtension = configVo.value;
       }
@@ -1530,6 +1939,7 @@ const setConfig = () => {
       state.tlsType = data?.tls?.cert && data?.tls?.key ? "tls" : "acme";
       state.aclType = data?.acl?.inline ? "inline" : "file";
 
+      state.ech = !!data?.ech;
       state.obfs = !!data?.obfs;
       state.quic = !!data?.quic;
       state.bandwidth = !!data?.bandwidth;
@@ -1540,6 +1950,8 @@ const setConfig = () => {
       state.acl = !!data?.acl;
       state.outbounds = !!data?.outbounds;
       state.masquerade = !!data?.masquerade;
+      state.realm = !!data?.realm;
+      state.mimic = !!data?.mimic;
 
       state.dataForm = deepCopy(defaultHysteria2ServerConfig);
       assignWith(state.dataForm, data);
@@ -1557,8 +1969,9 @@ const closeTabPane = (tabPaneName: string) => {
     ElMessage.error("This tab is required");
     return;
   }
-
-  if (tabPaneName === "obfs") {
+  if (tabPaneName === "ech") {
+    state.ech = false;
+  } else if (tabPaneName === "obfs") {
     state.obfs = false;
   } else if (tabPaneName === "quic") {
     state.quic = false;
@@ -1578,12 +1991,18 @@ const closeTabPane = (tabPaneName: string) => {
     state.outbounds = false;
   } else if (tabPaneName === "masquerade") {
     state.masquerade = false;
+  } else if (tabPaneName === "realm") {
+    state.realm = false;
+  } else if (tabPaneName === "mimic") {
+    state.mimic = false;
   }
   state.activeName = "listen";
 };
 
 const handleDropdownClick = (command: string) => {
-  if (command === "obfs") {
+  if (command === "ech") {
+    state.ech = true;
+  } else if (command === "obfs") {
     state.obfs = true;
   } else if (command === "quic") {
     state.quic = true;
@@ -1603,6 +2022,10 @@ const handleDropdownClick = (command: string) => {
     state.outbounds = true;
   } else if (command === "masquerade") {
     state.masquerade = true;
+  } else if (command === "realm") {
+    state.realm = true;
+  } else if (command === "mimic") {
+    state.mimic = true;
   }
   state.activeName = command;
 };

@@ -74,6 +74,7 @@ export default {
     greeting5: "我愿成为流星，划破黑夜，只为照亮你的梦境，晚安🌛！",
   },
   account: {
+    remark: "备注",
     username: "用户名",
     pass: "登录密码",
     conPass: "连接密码",
@@ -155,6 +156,7 @@ export default {
     extension: "扩展",
     listen: "监听地址",
     tls: "TLS",
+    ech: "ECH",
     obfs: "混淆",
     quic: "QUIC 参数",
     bandwidth: "带宽",
@@ -166,20 +168,26 @@ export default {
     outbounds: "出站规则",
     http: "流量统计 API",
     masquerade: "伪装",
+    realm: "Realm",
+    mimic: "Mimic",
     config: {
       enable: "开启/关闭",
       remark: "别名",
       portHopping:
         "端口跳跃，多个单端口：1234,5678,9012；端口范围：20000-50000；两者的组合：1234,5000-6000,7044,8000-9000",
+      hopInterval:
+        "端口跳跃间隔（秒），固定值如 30，或范围如 10-30。留空则不写入订阅。",
+      sni: "订阅 SNI。ACME 域名为空时用作订阅的 sni/peer，留空则不写入。",
       clashExtension: "Clash 订阅扩展",
       listen:
-        "当只有端口没有 IP 地址时，服务器将监听所有可用的 IPv4 和 IPv6 地址。要仅监听 IPv4，可以使用 0.0.0.0:443。要仅监听 IPv6，可以使用 [::]:443。",
+        "当只有端口没有 IP 地址时，服务器将监听所有可用的 IPv4 和 IPv6 地址。要仅监听 IPv4，可以使用 0.0.0.0:443。要仅监听 IPv6，可以使用 [::]:443。Hysteria >= 2.8.0，支持端口跳跃。",
       tlsType: "TLS 类型",
       tls: {
         cert: "CERT 路径",
         key: "KEY 路径",
         sniGuard:
           "验证客户端发送的 SNI。 与证书信息匹配时才建立连接， 否则终止 TLS 握手。 设置为 strict 以启用该功能。 设置为 disable 以禁用该功能。 默认为 dns-san， 仅当证书中包含「证书主题背景的备用名称」扩展且该扩展中包含域名时才启用该功能。",
+        clientCA: "客户端 CA 证书路径。设置后启用 mTLS，要求客户端出示由该 CA 签发的证书。",
       },
       acme: {
         domains: "域名",
@@ -208,10 +216,20 @@ export default {
         altTLSALPNPort:
           "用于 TLS-ALPN 挑战的监听端口。 （注意： 改为非 443 需要另行配置端口转发或者 SNI Proxy，否则证书会签署失败！）",
       },
+      ech: {
+        keyPath:
+          "使用 `sing-box generate ech-keypair <public_name>` 生成的 ECH 密钥文件的路径。服务端在启动时会在日志中输出客户端需要设置到其 tls.ech 中的配置列表。详细信息请参考 ECH。",
+      },
       obfs: {
         type: "类型",
         salamander: {
           password: "替换为你的混淆密码。",
+        },
+        gecko: {
+          password: "替换为你的混淆密码。",
+          minPacketSize: "握手分片包的最小字节数。默认 512。",
+          maxPacketSize:
+            "握手分片包的最大字节数。默认 1200。必须 >= minPacketSize 且 <= 2048。",
         },
       },
       quic: {
@@ -223,13 +241,23 @@ export default {
           "最长空闲超时时间。服务器会在多长时间没有收到任何客户端数据后关闭连接。",
         maxIncomingStreams: "最大并发传入流的数量。",
         disablePathMTUDiscovery: "禁用 MTU 探测。",
+        disableStatelessReset:
+          "禁用 QUIC stateless reset。当服务端不再认识客户端持有的连接时（如服务端被重启），stateless reset 能让它立即重连，而不必等待空闲超时。禁用后，服务端在这种情况下将保持静默。（需要 Hysteria >= v2.12.2）",
       },
       bandwidth: {
         up: "上传",
         down: "下载",
+        disableLossCompensation:
+          "Brutal 拥塞控制有一个「丢包补偿」机制：当出现丢包时，它会根据丢包率以略高于设定带宽的速度发送，以尝试继续达到设定的目标速度。取决于网络环境，这可能有用也可能适得其反。将此项设为 true 即可关闭补偿机制，永远不以高于设定带宽的速度发送。注意此选项是本地的，只影响本机的上传方向。",
       },
-      ignoreClientBandwidth: "忽略客户端带宽设置",
-      speedTest: "speedTest 启用后，服务端将允许客户端进行下载和上传速度测试。",
+      ignoreClientBandwidth:
+        "ignoreClientBandwidth 启用后，服务器将忽略客户端设置的任何带宽，改为使用已配置的非 Brutal 控制器。",
+      congestion: {
+        type: "类型",
+        bbrProfile: "此字段仅在 type 为 bbr 时生效。默认值为 standard。",
+      },
+      speedTest:
+        "speedTest 启用后，服务端将允许客户端进行下载和上传速度测试。详细信息请参考 速度测试文档。",
       disableUDP: "disableUDP 启用后服务端禁用 UDP 转发，只支持 TCP。",
       udpIdleTimeout:
         "udpIdleTimeout 用于指定服务器对于每个 UDP 会话，在没有流量时保持本地 UDP 端口的时间长度。概念上与 NAT 的 UDP 会话超时时间相似。",
@@ -259,7 +287,7 @@ export default {
       sniff: {
         enable: "是否启用协议嗅探。",
         timeout:
-          "嗅探超时时间。如果超过这个时间仍然无法确定协议/获取域名，将使用原地址发起连接。",
+          "TCP 嗅探超时时间。如果超过这个时间仍然无法确定协议/获取域名，将使用原地址发起连接。UDP 不受此影响：UDP 会话会在前 8 个包内完成判定。（Hysteria >= v2.13.0 起仅对 TCP 生效）",
         rewriteDomain:
           "是否重写已经是域名的请求。如果启用，对于目标地址已经是域名的请求，仍会进行嗅探。",
         tcpPorts: "TCP 端口列表。只有这些端口的 TCP 请求会被嗅探。",
@@ -305,10 +333,12 @@ export default {
           dir: "用于提供文件的目录。",
         },
         proxy: {
-          url: "要代理的网站的 URL。",
+          url: "要代理的网站的 URL。也可以是 Unix socket，支持 unix:///path/to.sock 或 /path/to.sock 绝对路径。（Unix socket 需要 Hysteria >= v2.12.2）",
           rewriteHost:
             "是否重写 Host 头以匹配被代理的网站。如果目标网站通过 Host 识别请求的网站，这个选项是必须的。",
           insecure: "禁用对代理网站的 TLS 验证。",
+          xForwarded:
+            "可选。是否在代理请求时设置 X-Forwarded-For、X-Forwarded-Host 和 X-Forwarded-Proto 头。默认禁用。",
         },
         string: {
           content: "要返回的字符串。",
@@ -319,6 +349,26 @@ export default {
         listenHTTPS: "HTTPS (TCP) 监听地址。",
         forceHTTPS:
           "是否强制使用 HTTPS。如果启用，HTTP 请求将被重定向到 HTTPS。",
+      },
+      realm: {
+        stunServers: "STUN 服务器地址列表。",
+        stunTimeout: "STUN 查询超时时间，如 5s。",
+        punchTimeout: "打洞（NAT 穿透）超时时间，如 10s。",
+        heartbeatInterval: "心跳间隔，如 30s。",
+        insecure: "禁用 TLS 证书验证。",
+        ipMode: "IP 模式，如 auto、ipv4 或 ipv6。",
+        portMapping: {
+          enabled: "启用端口映射（UPnP/NAT-PMP）。",
+          timeout: "端口映射超时时间，如 5s。",
+          lifetime: "端口映射租期，如 1h。",
+        },
+      },
+      mimic: {
+        enabled: "启用 Mimic（将 UDP 流量伪装为 TCP）。",
+        interface: "要绑定的网卡名称。",
+        xdpMode: "XDP 模式，如 native 或 generic。",
+        path: "Mimic 可执行文件路径。",
+        extraArgs: "传给 Mimic 的额外参数列表。",
       },
     },
   },

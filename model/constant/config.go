@@ -11,6 +11,8 @@ const (
 	Hysteria2TrafficTime       = "HYSTERIA2_TRAFFIC_TIME"
 	Hysteria2ConfigRemark      = "HYSTERIA2_CONFIG_REMARK"
 	Hysteria2ConfigPortHopping = "HYSTERIA2_CONFIG_PORT_HOPPING"
+	Hysteria2ConfigHopInterval = "HYSTERIA2_CONFIG_HOP_INTERVAL"
+	Hysteria2ConfigSNI         = "HYSTERIA2_CONFIG_SNI"
 	ResetTrafficCron           = "RESET_TRAFFIC_CRON"
 	TelegramEnable             = "TELEGRAM_ENABLE"
 	TelegramToken              = "TELEGRAM_TOKEN"
@@ -18,5 +20,6 @@ const (
 	TelegramDebug              = "TELEGRAM_DEBUG"
 	TelegramLoginJobEnable     = "TELEGRAM_LOGIN_JOB_ENABLE"
 	TelegramLoginJobText       = "TELEGRAM_LOGIN_JOB_TEXT"
+	TelegramDNSServers         = "TELEGRAM_DNS_SERVERS"
 	ClashExtension             = "CLASH_EXTENSION"
 )
